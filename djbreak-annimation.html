@@ -1,0 +1,1432 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DJ Break</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#070707;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+padding:20px 6%;
+background:rgba(7,7,7,.9);
+backdrop-filter:blur(15px);
+border-bottom:1px solid #222;
+}
+
+nav{
+max-width:1300px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:26px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.logo span{
+color:#ff0055;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#ff0055;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:130px 20px 60px;
+background:
+radial-gradient(circle at 50% 40%,rgba(255,0,85,.3),transparent 35%),
+radial-gradient(circle at 20% 80%,rgba(0,100,255,.15),transparent 30%),
+#070707;
+}
+
+.hero-content{
+max-width:1000px;
+}
+
+.surtitle{
+color:#ff0055;
+font-weight:bold;
+letter-spacing:6px;
+}
+
+.hero h1{
+font-size:clamp(70px,13vw,160px);
+line-height:.85;
+margin:25px 0;
+font-weight:1000;
+}
+
+.hero h1 span{
+color:#ff0055;
+text-shadow:0 0 40px rgba(255,0,85,.5);
+}
+
+.hero p{
+color:#aaa;
+font-size:20px;
+line-height:1.6;
+max-width:700px;
+margin:auto;
+}
+
+.button{
+display:inline-block;
+margin-top:30px;
+padding:16px 30px;
+background:#ff0055;
+color:white;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+border:0;
+cursor:pointer;
+}
+
+.button:hover{
+transform:translateY(-3px);
+box-shadow:0 0 35px rgba(255,0,85,.5);
+}
+
+.section{
+max-width:1300px;
+margin:auto;
+padding:120px 6%;
+}
+
+.number{
+color:#ff0055;
+font-weight:bold;
+letter-spacing:5px;
+}
+
+.section h2{
+font-size:clamp(45px,7vw,90px);
+margin:25px 0 60px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.card{
+background:#111;
+border:1px solid #222;
+border-radius:25px;
+padding:35px;
+min-height:230px;
+}
+
+.card:hover{
+border-color:#ff0055;
+}
+
+.card span{
+color:#ff0055;
+font-weight:bold;
+}
+
+.card h3{
+font-size:30px;
+margin:20px 0;
+}
+
+.card p{
+color:#999;
+line-height:1.6;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.photo{
+height:350px;
+border-radius:25px;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:
+linear-gradient(135deg,#ff0055,#26000f,#111);
+font-size:35px;
+font-weight:bold;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.contact{
+text-align:center;
+padding:150px 20px;
+}
+
+.contact h2{
+font-size:clamp(55px,9vw,110px);
+margin:25px 0;
+}
+
+.contact p{
+max-width:650px;
+margin:auto;
+color:#999;
+line-height:1.7;
+}
+
+footer{
+padding:60px 20px;
+text-align:center;
+border-top:1px solid #222;
+}
+
+footer p{
+color:#777;
+margin:15px 0;
+}
+
+footer button{
+background:none;
+border:1px solid #333;
+color:#777;
+padding:12px 25px;
+border-radius:30px;
+cursor:pointer;
+}
+
+footer button:hover{
+color:white;
+border-color:#ff0055;
+}
+
+
+/* =========================
+   STUDIO T
+========================= */
+
+#studioLogin,
+#studioEditor{
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+background:rgba(0,0,0,.96);
+overflow:auto;
+}
+
+.loginBox{
+width:90%;
+max-width:450px;
+margin:120px auto;
+padding:35px;
+background:#111;
+border:1px solid #333;
+border-radius:25px;
+text-align:center;
+}
+
+.loginBox h2{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.loginBox h2 span{
+color:#ff0055;
+}
+
+.loginBox p{
+color:#888;
+margin-bottom:25px;
+}
+
+.loginBox input{
+width:100%;
+padding:16px;
+background:#080808;
+border:1px solid #333;
+border-radius:10px;
+color:white;
+font-size:18px;
+text-align:center;
+margin-bottom:15px;
+}
+
+.studioTop{
+position:sticky;
+top:0;
+z-index:20;
+background:#111;
+border-bottom:1px solid #333;
+padding:12px;
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.studioTop button{
+border:0;
+padding:11px 15px;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+background:#222;
+color:white;
+}
+
+.studioTop .save{
+background:#ff0055;
+}
+
+#editableSite{
+padding-top:0;
+}
+
+#editableSite [data-editable]{
+outline:2px dashed transparent;
+cursor:pointer;
+}
+
+#editableSite [data-editable]:hover{
+outline:2px dashed #ff0055;
+}
+
+#editableSite .selected{
+outline:3px solid #00aaff!important;
+}
+
+.editorPanel{
+position:fixed;
+right:20px;
+bottom:20px;
+z-index:100;
+width:330px;
+max-width:calc(100% - 40px);
+background:#111;
+border:1px solid #444;
+border-radius:18px;
+padding:20px;
+display:none;
+box-shadow:0 10px 50px #000;
+}
+
+.editorPanel h3{
+margin-bottom:15px;
+}
+
+.editorPanel label{
+display:block;
+color:#aaa;
+margin-top:10px;
+margin-bottom:5px;
+}
+
+.editorPanel input,
+.editorPanel select,
+.editorPanel textarea{
+width:100%;
+padding:10px;
+background:#080808;
+border:1px solid #333;
+border-radius:8px;
+color:white;
+}
+
+.editorPanel textarea{
+min-height:90px;
+resize:vertical;
+}
+
+.panelButtons{
+display:flex;
+gap:7px;
+margin-top:12px;
+}
+
+.panelButtons button{
+flex:1;
+padding:10px;
+border:0;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.apply{
+background:#ff0055;
+color:white;
+}
+
+.delete{
+background:#333;
+color:white;
+}
+
+.closeStudio{
+background:#333!important;
+}
+
+#imageFile{
+display:none;
+}
+
+#studioHint{
+color:#777;
+padding:10px 15px;
+font-size:13px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+nav ul{
+gap:10px;
+}
+
+nav a{
+font-size:12px;
+}
+
+.cards,
+.gallery{
+grid-template-columns:1fr;
+}
+
+.photo{
+height:250px;
+}
+
+.editorPanel{
+left:20px;
+right:20px;
+width:auto;
+}
+
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     SITE DJ BREAK
+========================= -->
+
+<header>
+
+<nav>
+
+<div class="logo">
+DJ <span>BREAK</span>
+</div>
+
+<ul>
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#prestations">Prestations</a></li>
+<li><a href="#galerie">Galerie</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+
+<main id="publicSite">
+
+
+<section id="accueil" class="hero">
+
+<div class="hero-content">
+
+<p class="surtitle" data-editable>
+DJ ANIMATEUR
+</p>
+
+<h1 data-editable>
+DJ<br>
+<span>BREAK</span>
+</h1>
+
+<p data-editable>
+La musique, l'énergie et l'ambiance
+pour rendre votre événement inoubliable.
+</p>
+
+<a href="#contact" class="button" data-editable>
+RÉSERVER DJ BREAK
+</a>
+
+</div>
+
+</section>
+
+
+<section id="prestations" class="section">
+
+<p class="number">01 — PRESTATIONS</p>
+
+<h2 data-editable>
+MES PRESTATIONS
+</h2>
+
+<div class="cards">
+
+<article class="card">
+
+<span>01</span>
+
+<h3 data-editable>
+MARIAGES
+</h3>
+
+<p data-editable>
+Une ambiance musicale adaptée à votre
+mariage et à vos invités.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<span>02</span>
+
+<h3 data-editable>
+ANNIVERSAIRES
+</h3>
+
+<p data-editable>
+Une soirée festive avec les musiques
+que vous aimez.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<span>03</span>
+
+<h3 data-editable>
+ÉVÉNEMENTS
+</h3>
+
+<p data-editable>
+DJ Break accompagne vos événements
+privés et professionnels.
+</p>
+
+</article>
+
+
+<article class="card">
+
+<span>04</span>
+
+<h3 data-editable>
+SOIRÉES
+</h3>
+
+<p data-editable>
+Une ambiance DJ adaptée à votre public.
+</p>
+
+</article>
+
+</div>
+
+</section>
+
+
+<section id="galerie" class="section">
+
+<p class="number">
+02 — GALERIE
+</p>
+
+<h2 data-editable>
+EN IMAGES
+</h2>
+
+<div class="gallery">
+
+<div class="photo" data-image>
+PHOTO 1
+</div>
+
+<div class="photo" data-image>
+PHOTO 2
+</div>
+
+<div class="photo" data-image>
+PHOTO 3
+</div>
+
+<div class="photo" data-image>
+PHOTO 4
+</div>
+
+</div>
+
+</section>
+
+
+<section id="contact" class="contact">
+
+<p class="number">
+03 — CONTACT
+</p>
+
+<h2 data-editable>
+ON MET LE FEU ?
+</h2>
+
+<p data-editable>
+Contactez DJ Break pour parler de votre
+prochain événement.
+</p>
+
+<a href="mailto:info@djbreak.be" class="button" data-editable>
+DEMANDER UN DEVIS
+</a>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<div class="logo">
+DJ <span>BREAK</span>
+</div>
+
+<p>
+DJ & événements · Belgique
+</p>
+
+<button onclick="openStudioLogin()">
+⚙️ StudioT
+</button>
+
+</footer>
+
+
+<!-- =========================
+     CONNEXION STUDIOT
+========================= -->
+
+<div id="studioLogin">
+
+<div class="loginBox">
+
+<h2>
+Studio<span>T</span>
+</h2>
+
+<p>
+Entrez votre code de sécurité
+</p>
+
+<input
+id="securityCode"
+type="password"
+placeholder="Code de sécurité"
+>
+
+<button
+class="button"
+onclick="loginStudio()">
+ENTRER DANS STUDIOT
+</button>
+
+<br>
+
+<button
+onclick="closeStudioLogin()"
+style="
+margin-top:15px;
+padding:10px 20px;
+background:#222;
+color:white;
+border:0;
+border-radius:8px;
+cursor:pointer;
+">
+ANNULER
+</button>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     EDITEUR STUDIOT
+========================= -->
+
+<div id="studioEditor">
+
+<div class="studioTop">
+
+<button onclick="addText()">
+➕ Texte
+</button>
+
+<button onclick="chooseImage()">
+🖼️ Image
+</button>
+
+<button onclick="duplicateSelected()">
+📋 Dupliquer
+</button>
+
+<button class="save" onclick="saveSite()">
+💾 ENREGISTRER
+</button>
+
+<button onclick="closeStudioEditor()">
+❌ Fermer
+</button>
+
+<span id="studioHint">
+Clique sur un élément pour le modifier.
+</span>
+
+</div>
+
+
+<div id="editableSite">
+</div>
+
+
+<div class="editorPanel" id="editorPanel">
+
+<h3>
+✏️ Modifier l'élément
+</h3>
+
+<label>
+Texte
+</label>
+
+<textarea id="elementText"></textarea>
+
+
+<label>
+Taille du texte
+</label>
+
+<input
+type="range"
+id="fontSize"
+min="8"
+max="150"
+value="20"
+oninput="changeFontSize()"
+>
+
+
+<label>
+Couleur
+</label>
+
+<input
+type="color"
+id="textColor"
+oninput="changeColor()"
+>
+
+
+<label>
+Police
+</label>
+
+<select
+id="fontFamily"
+onchange="changeFont()">
+
+<option value="Arial">Arial</option>
+<option value="Verdana">Verdana</option>
+<option value="Georgia">Georgia</option>
+<option value="Courier New">Courier New</option>
+<option value="Impact">Impact</option>
+
+</select>
+
+
+<label>
+Largeur
+</label>
+
+<input
+type="range"
+id="elementWidth"
+min="50"
+max="1000"
+value="300"
+oninput="changeWidth()"
+>
+
+
+<label>
+Rotation
+</label>
+
+<input
+type="range"
+id="rotation"
+min="-180"
+max="180"
+value="0"
+oninput="changeRotation()"
+>
+
+
+<div class="panelButtons">
+
+<button
+class="apply"
+onclick="applyText()">
+APPLIQUER
+</button>
+
+<button
+class="delete"
+onclick="deleteSelected()">
+SUPPRIMER
+</button>
+
+</div>
+
+</div>
+
+
+<input
+type="file"
+id="imageFile"
+accept="image/*"
+>
+
+</div>
+
+
+<script>
+
+/* ==========================================
+   DONNEES
+========================================== */
+
+const PASSWORD = "120626";
+
+let selected = null;
+
+
+/* ==========================================
+   OUVRIR LOGIN
+========================================== */
+
+function openStudioLogin(){
+
+document.getElementById("studioLogin").style.display="block";
+
+document.getElementById("securityCode").focus();
+
+}
+
+
+/* ==========================================
+   FERMER LOGIN
+========================================== */
+
+function closeStudioLogin(){
+
+document.getElementById("studioLogin").style.display="none";
+
+}
+
+
+/* ==========================================
+   LOGIN
+========================================== */
+
+function loginStudio(){
+
+const code =
+document.getElementById("securityCode").value;
+
+if(code !== PASSWORD){
+
+alert("❌ Code incorrect.");
+
+return;
+
+}
+
+document.getElementById("studioLogin").style.display="none";
+
+openStudio();
+
+}
+
+
+/* ==========================================
+   OUVRIR EDITEUR
+========================================== */
+
+function openStudio(){
+
+const editor =
+document.getElementById("studioEditor");
+
+const site =
+document.getElementById("publicSite");
+
+const editableSite =
+document.getElementById("editableSite");
+
+
+editableSite.innerHTML =
+site.innerHTML;
+
+
+/* On cache le vrai site */
+
+site.style.display="none";
+
+editor.style.display="block";
+
+
+activateElements();
+
+}
+
+
+/* ==========================================
+   ACTIVER LES ELEMENTS
+========================================== */
+
+function activateElements(){
+
+const elements =
+document.querySelectorAll(
+"#editableSite [data-editable], #editableSite [data-image]"
+);
+
+
+elements.forEach(element=>{
+
+element.addEventListener("click",function(event){
+
+event.preventDefault();
+
+event.stopPropagation();
+
+selectElement(element);
+
+});
+
+});
+
+}
+
+
+/* ==========================================
+   SELECTION
+========================================== */
+
+function selectElement(element){
+
+if(selected){
+
+selected.classList.remove("selected");
+
+}
+
+selected=element;
+
+selected.classList.add("selected");
+
+
+const panel =
+document.getElementById("editorPanel");
+
+panel.style.display="block";
+
+
+document.getElementById("elementText").value =
+selected.innerText || "";
+
+
+const size =
+parseInt(
+getComputedStyle(selected).fontSize
+);
+
+document.getElementById("fontSize").value =
+Math.min(150,Math.max(8,size));
+
+
+document.getElementById("textColor").value =
+rgbToHex(
+getComputedStyle(selected).color
+);
+
+
+document.getElementById("fontFamily").value =
+getComputedStyle(selected).fontFamily.split(",")[0].replaceAll('"',"");
+
+
+document.getElementById("elementWidth").value =
+Math.min(
+1000,
+Math.max(
+50,
+selected.offsetWidth
+)
+);
+
+}
+
+
+/* ==========================================
+   TEXTE
+========================================== */
+
+function applyText(){
+
+if(!selected)return;
+
+if(
+selected.hasAttribute("data-editable")
+){
+
+selected.innerText =
+document.getElementById("elementText").value;
+
+}
+
+}
+
+
+/* ==========================================
+   TAILLE
+========================================== */
+
+function changeFontSize(){
+
+if(!selected)return;
+
+selected.style.fontSize =
+document.getElementById("fontSize").value+"px";
+
+}
+
+
+/* ==========================================
+   COULEUR
+========================================== */
+
+function changeColor(){
+
+if(!selected)return;
+
+selected.style.color =
+document.getElementById("textColor").value;
+
+}
+
+
+/* ==========================================
+   POLICE
+========================================== */
+
+function changeFont(){
+
+if(!selected)return;
+
+selected.style.fontFamily =
+document.getElementById("fontFamily").value;
+
+}
+
+
+/* ==========================================
+   LARGEUR
+========================================== */
+
+function changeWidth(){
+
+if(!selected)return;
+
+selected.style.width =
+document.getElementById("elementWidth").value+"px";
+
+}
+
+
+/* ==========================================
+   ROTATION
+========================================== */
+
+function changeRotation(){
+
+if(!selected)return;
+
+selected.style.transform =
+"rotate("+document.getElementById("rotation").value+"deg)";
+
+}
+
+
+/* ==========================================
+   SUPPRIMER
+========================================== */
+
+function deleteSelected(){
+
+if(!selected)return;
+
+if(!confirm("Supprimer cet élément ?"))return;
+
+selected.remove();
+
+selected=null;
+
+document.getElementById("editorPanel").style.display="none";
+
+}
+
+
+/* ==========================================
+   AJOUTER TEXTE
+========================================== */
+
+function addText(){
+
+const element =
+document.createElement("div");
+
+element.setAttribute(
+"data-editable",
+""
+);
+
+element.innerText =
+"Nouveau texte";
+
+element.style.padding="20px";
+
+element.style.fontSize="30px";
+
+element.style.color="white";
+
+element.style.margin="20px";
+
+element.style.cursor="pointer";
+
+document.getElementById("editableSite")
+.appendChild(element);
+
+activateElements();
+
+selectElement(element);
+
+}
+
+
+/* ==========================================
+   DUPLIQUER
+========================================== */
+
+function duplicateSelected(){
+
+if(!selected){
+
+alert("Sélectionne d'abord un élément.");
+
+return;
+
+}
+
+const copy =
+selected.cloneNode(true);
+
+selected.parentNode.insertBefore(
+copy,
+selected.nextSibling
+);
+
+activateElements();
+
+}
+
+
+/* ==========================================
+   IMPORTER IMAGE
+========================================== */
+
+function chooseImage(){
+
+document
+.getElementById("imageFile")
+.click();
+
+}
+
+
+document
+.getElementById("imageFile")
+.addEventListener(
+"change",
+function(event){
+
+const file =
+event.target.files[0];
+
+if(!file)return;
+
+const reader =
+new FileReader();
+
+reader.onload=function(e){
+
+const image =
+document.createElement("img");
+
+image.src=e.target.result;
+
+image.setAttribute(
+"data-image",
+""
+);
+
+image.style.width="350px";
+
+image.style.maxWidth="90%";
+
+image.style.display="block";
+
+image.style.margin="30px auto";
+
+image.style.cursor="pointer";
+
+document
+.getElementById("editableSite")
+.appendChild(image);
+
+activateElements();
+
+selectElement(image);
+
+};
+
+reader.readAsDataURL(file);
+
+}
+);
+
+
+/* ==========================================
+   ENREGISTRER
+========================================== */
+
+function saveSite(){
+
+const editor =
+document.getElementById("editableSite");
+
+const data =
+editor.innerHTML;
+
+
+/* Sauvegarde locale */
+
+localStorage.setItem(
+"djbreakSite",
+data
+);
+
+
+/* Remplace le site visible */
+
+document.getElementById("publicSite").innerHTML =
+data;
+
+
+/* Réactive les images */
+
+restoreImages();
+
+alert(
+"✅ Site enregistré ! Les modifications sont sauvegardées sur cet appareil."
+);
+
+}
+
+
+/* ==========================================
+   RESTAURER SITE
+========================================== */
+
+function restoreSavedSite(){
+
+const saved =
+localStorage.getItem("djbreakSite");
+
+if(saved){
+
+document.getElementById("publicSite")
+.innerHTML=saved;
+
+restoreImages();
+
+}
+
+}
+
+
+/* ==========================================
+   RESTAURER LES IMAGES
+========================================== */
+
+function restoreImages(){
+
+document
+.querySelectorAll("[data-image]")
+.forEach(element=>{
+
+element.style.cursor="default";
+
+});
+
+}
+
+
+/* ==========================================
+   FERMER STUDIO
+========================================== */
+
+function closeStudioEditor(){
+
+if(
+selected &&
+selected.classList.contains("selected")
+){
+
+selected.classList.remove("selected");
+
+}
+
+document.getElementById("editorPanel").style.display="none";
+
+document.getElementById("studioEditor").style.display="none";
+
+document.getElementById("publicSite").style.display="block";
+
+selected=null;
+
+}
+
+
+/* ==========================================
+   RGB -> HEX
+========================================== */
+
+function rgbToHex(rgb){
+
+const result =
+rgb.match(/\d+/g);
+
+if(!result)return "#ffffff";
+
+return "#"+
+result
+.slice(0,3)
+.map(x =>
+parseInt(x)
+.toString(16)
+.padStart(2,"0")
+)
+.join("");
+
+}
+
+
+/* ==========================================
+   CHARGEMENT
+========================================== */
+
+restoreSavedSite();
+
+
+/* ==========================================
+   TOUCHE ENTREE POUR CODE
+========================================== */
+
+document
+.getElementById("securityCode")
+.addEventListener(
+"keydown",
+function(event){
+
+if(event.key==="Enter"){
+
+loginStudio();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
+```
